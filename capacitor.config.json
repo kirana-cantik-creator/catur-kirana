@@ -1,0 +1,6 @@
+{
+  "appId": "com.caturkirana.app",
+  "appName": "Catur Kirana",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
