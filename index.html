@@ -69,7 +69,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:24px
 #bw.t3 #bd{display:none}#bw.t3 #cv{display:block}
 textarea{font:.85rem ui-monospace,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;resize:vertical}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-.sq{font-size:calc(min(8.6vw,52px)*min(var(--ps,1),1.3))}
+.sq{font-size:calc(var(--bs)*.093*min(var(--ps,1),1.3))}
 #cx[hidden]{display:none}#cx label{display:grid}
 #bw.pg-tebal .sq span{-webkit-text-stroke:2px var(--pwo,#000);paint-order:stroke fill}
 #bw.pg-tebal .sq span.k{-webkit-text-stroke:2px var(--pbo,#fff)}
@@ -87,7 +87,7 @@ body{background-image:var(--fl,none)}
 
 #vb{display:none;width:100%;border-radius:6px;box-shadow:0 0 0 6px var(--ink),0 0 50px rgba(242,165,22,.3);overflow:hidden}
 #bw.vm #vb{display:grid}#bw.vm #bd,#bw.vm #cv{display:none!important}
-.vc{border:1px solid rgba(90,60,20,.45);padding:0;position:relative;display:grid;place-items:center;font-size:calc(var(--cw)*.5);background:#e6c88a;cursor:pointer;color:#111}
+.vc{border:1px solid rgba(90,60,20,.45);padding:0;position:relative;display:grid;place-items:center;font-size:calc(var(--cw)*.5*min(var(--ps,1),1.25));background:#e6c88a;cursor:pointer;color:#111}
 .g-mk .vc{background:#d9c49a}.g-sg .vc{background:#e9c77f}.vc.pa{background:#d9b872}.g-xq .vc.rv{border-bottom:3px solid #3a6ea5}
 .vc.lm{box-shadow:inset 0 0 0 100px rgba(242,165,22,.35)}.vc.sel{background:#f2a516}
 .vc.mv::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(22,33,59,.45)}
@@ -98,6 +98,18 @@ body{background-image:var(--fl,none)}
 .g-mk .vp{border-radius:50%}.g-mk .vp.sw{background:#f4f0e6;color:#111}.g-mk .vp.sb{background:#2a2d36;color:#f4f0e6}
 .g-sg .vp{background:#f6d98f;color:#111;box-shadow:none;clip-path:polygon(50% 2%,88% 22%,96% 98%,4% 98%,12% 22%)}.g-sg .vp.rot{transform:rotate(180deg)}.g-sg .vp.pm{color:#c4161c}
 .hb2{font:700 1.1rem system-ui,sans-serif;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:#f6d98f;color:#111;margin-right:4px;cursor:pointer}.hb2.on{background:var(--amber)}
+
+:root{--bs:min(92vw,560px)}#bw{width:var(--bs)}
+#fsb{display:none}
+#bw.fs{--bs:min(98vw,calc(100vh - 124px));position:fixed;inset:0;z-index:60;width:auto;background:var(--bg);background-image:var(--fl,none);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto}
+#bw.fs.vm{--bs:min(98vw,calc((100vh - 124px)*.9))}
+#bw.fs #bd,#bw.fs #vb,#bw.fs #cv{width:var(--bs)!important}
+#bw.fs .bar,#bw.fs #fsb{width:var(--bs);min-height:36px;padding:2px 0}
+#bw.fs #fsb{display:flex;align-items:center;gap:8px;justify-content:space-between;font-weight:700;font-size:.92rem}
+#fsb button{font:inherit;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+body.nofs{overflow:hidden}
+#bw.vpal #vb.g-xq .vp.sw,#bw.vpal #vb.g-jg .vp.sw,#bw.vpal #vb.g-mk .vp.sw{background:var(--pw);color:var(--pwc);border-color:var(--pwc)}
+#bw.vpal #vb.g-xq .vp.sb,#bw.vpal #vb.g-jg .vp.sb,#bw.vpal #vb.g-mk .vp.sb{background:var(--pb);color:var(--pbc);border-color:var(--pbc)}
 </style>
 <meta name="theme-color" content="#16213b">
 <link rel="manifest" href="manifest.json">
@@ -108,10 +120,10 @@ body{background-image:var(--fl,none)}
 <header>
   <h1>Catur Kirana</h1>
   <p>Ketuk bidak, lalu ketuk kotak tujuan.</p>
-  <div class="hb"><button id="hi">ℹ️ Informasi</button><button id="hk">💬 Kritik &amp; saran</button><button id="hs">📣 Bagikan</button></div>
+  <div class="hb"><button id="hi">ℹ️ Informasi</button><button id="hk">💬 Kritik &amp; saran</button><button id="hs">📣 Bagikan</button><button id="hh">📖 Cara main</button><button id="hf">⛶ Layar penuh</button></div>
 </header>
 <main>
-  <div id="bw">
+  <div id="bw"><div id="fsb"><button id="fx">✕ Keluar</button><span id="fs2"></span><button id="fu">↶</button><button id="ff">⟲</button></div>
     <div class="bar" id="tp"></div><div id="bd" role="group" aria-label="Papan catur"></div><canvas id="cv" aria-label="Papan catur 3D"></canvas><div id="vb"></div><div class="bar" id="bm"></div>
     <div id="pr" hidden></div>
   </div>
@@ -138,7 +150,7 @@ body{background-image:var(--fl,none)}
       <div id="cm" style="max-height:110px;overflow:auto;font-size:.9rem"></div><div class="bt"><input id="ci" placeholder="Pesan…" style="flex:2"><button id="cs">Kirim</button></div></div>
     <div class="card ctl"><b>Tampilan bidak</b>
       <label>Gaya<select id="pg"><option value="klasik">Klasik</option><option value="tebal">Garis tebal</option><option value="bulat">Bulat (simbol)</option><option value="huruf">Bulat (huruf)</option></select></label>
-      <label>Warna<select id="pc"><option value="0">Klasik (putih / hitam)</option><option value="1">Emas / Hitam</option><option value="2">Merah / Biru</option><option value="3">Hijau / Ungu</option><option value="4">Oranye / Biru tua</option><option value="5">Pink / Hijau tua</option><option value="x">Kustom</option></select></label>
+      <label>Warna<select id="pc"><option value="0">Klasik (putih / hitam)</option><option value="1">Emas / Hitam</option><option value="2">Merah / Biru</option><option value="3">Hijau / Ungu</option><option value="4">Oranye / Biru tua</option><option value="5">Pink / Hijau tua</option><option value="6">Biru langit / Oranye</option><option value="7">Putih / Biru tua</option><option value="8">Kuning / Ungu</option><option value="9">Tosca / Merah tua</option><option value="m1">Campur: hangat vs dingin</option><option value="m2">Campur: pelangi (terang vs gelap)</option><option value="x">Kustom</option></select></label>
       <div id="cx" class="bt" hidden><label style="flex:1">Bidak putih<input type="color" id="cw" value="#ffd54a" style="width:100%;height:38px"></label><label style="flex:1">Bidak hitam<input type="color" id="cb" value="#1b1b1b" style="width:100%;height:38px"></label></div>
       <label>Ukuran<select id="pu"><option value="1">Normal</option><option value="1.15">Besar</option><option value="1.3">Sangat besar</option><option value="1.45">Raksasa</option><option value="1.6">Jumbo</option></select></label></div>
     <div class="card ctl"><b>Sinkron GitHub</b>
@@ -158,6 +170,7 @@ body{background-image:var(--fl,none)}
         <a class="lb" id="wa" target="_blank" rel="noopener">Bagikan aplikasi lewat WhatsApp</a>
         <label>Kritik dan saran<textarea id="ks" rows="3" placeholder="Tulis kritik atau saran untuk Kirana…"></textarea></label>
         <a class="lb" id="wk" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></details>
+      <details id="d-how"><summary>📖 Cara main</summary><div id="hw"></div></details>
       <details id="d-info"><summary>ℹ️ Informasi</summary>
         <p><b>Catur Kirana</b><br>Pembuat: <b>KIRANA CANTIK</b><br>Versi: <b>01</b></p>
         <p><b>Catur di berbagai negara</b><br>Xiangqi (Tiongkok), Shogi (Jepang), Janggi (Korea), Makruk (Thailand), Sittuyin (Myanmar), Shatranj (Persia), dan Chaturanga (India, leluhur catur modern).</p></details>
@@ -249,7 +262,7 @@ function rd0(){const L=rv!=null?log.slice(0,rv):log,msg=rv!=null?"Meninjau langk
   if(last&&(i==last.f||i==last.t))cl+=' lm';if(i==sel)cl+=' sel';if(i==ck)cl+=' ck';if(tm)cl+=' mv'+(p||tm.ep?' cap':'');
   if(dr&&dr.on&&i==dr.i)cl+=' dg';
   if(p){const an=anim&&last&&i==last.t&&!last.ca;
-   sp=`<span class="${p[0]=='w'?'w':'k'}${an?' an':''}"${an?` style="--dx:${((last.f&7)-c)*sg*100}%;--dy:${((last.f>>3)-r)*sg*100}%"`:''}>${GL(p[1])}</span>`}
+   sp=`<span class="${p[0]=='w'?'w':'k'} c${p[1]}${an?' an':''}"${an?` style="--dx:${((last.f&7)-c)*sg*100}%;--dy:${((last.f>>3)-r)*sg*100}%"`:''}>${GL(p[1])}</span>`}
   h+=`<button class="${cl}" data-i="${i}" aria-label="${sqn(i)}${p?' '+NM[p[1]]+(p[0]=='w'?' putih':' hitam'):''}">${co(n,i)}${sp}</button>`}
  $('bd').innerHTML=h;anim=0;
  if(f!=null){const e=$('bd').querySelector(`[data-i="${f}"]`);if(e)e.focus()}
@@ -330,7 +343,7 @@ Q:[[0,0],[.37,0],[.38,.03],[.38,.07],[.34,.1],[.28,.14],[.22,.2],[.16,.36],[.13,
 K:[[0,0],[.37,0],[.38,.03],[.38,.07],[.34,.1],[.28,.14],[.22,.2],[.16,.36],[.13,.58],[.11,.72],[.2,.75],[.22,.78],[.17,.82],[.12,.85],[.17,.92],[.26,.99],[.3,1.1],[.31,1.2],[.26,1.26],[0,1.26]],
 N:[[0,0],[.36,0],[.37,.03],[.37,.07],[.33,.1],[.28,.14],[.3,.17],[.3,.2],[.22,.22],[0,.22]]};
 function pm(T,k,w){
- const pc0=new T.Color(w?PC.w:PC.b).convertSRGBToLinear();if(w)pc0.multiplyScalar(.86);else pc0.lerp(new T.Color(0x3a3f4d).convertSRGBToLinear(),.3);
+ const pc0=new T.Color(PC.m?PC.m[w?'w':'b'][k]:(w?PC.w:PC.b)).convertSRGBToLinear();if(w)pc0.multiplyScalar(.86);else pc0.lerp(new T.Color(0x3a3f4d).convertSRGBToLinear(),.3);
  const mt=new T.MeshPhysicalMaterial({color:pc0,roughness:.38,metalness:.05,clearcoat:.5,clearcoatRoughness:.25,envMapIntensity:.9,side:T.DoubleSide}),
  dk=new T.MeshStandardMaterial({color:0x14161c,roughness:.5}),g=new T.Group(),
  add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m||mt);o.position.set(x||0,y||0,z||0);g.add(o);return o};
@@ -374,7 +387,7 @@ function t3on(){const T=THREE,cv=$('cv');
   cv.onwheel=e=>{e.preventDefault();TH.D=Math.min(24,Math.max(9,TH.D*(1+e.deltaY*.001)));r3()};
   addEventListener('resize',()=>{if(TH.on)r3()})}
  TH.on=1;$('bw').classList.add('t3');if(S)r3()}
-function r3(){if(!TH||!TH.on||!S||!window.THREE)return;const T=THREE,{R,sc,cm,sq,pg}=TH,w=$('bw').clientWidth||320,cs=getComputedStyle(document.documentElement);
+function r3(){if(!TH||!TH.on||!S||!window.THREE)return;const T=THREE,{R,sc,cm,sq,pg}=TH,w=$('cv').clientWidth||$('bw').clientWidth||320,cs=getComputedStyle(document.documentElement);
  if(TH.w!=w){R.setSize(w,w,false);TH.w=w}
  const lc=new T.Color(cs.getPropertyValue('--mist').trim()).convertSRGBToLinear(),dc=new T.Color(cs.getPropertyValue('--sq').trim()).convertSRGBToLinear(),am=new T.Color(0xf2a516).convertSRGBToLinear(),rc=new T.Color(0xe5484d).convertSRGBToLinear();
  const ck=inChk(S.b,S.t)?S.b.indexOf(S.t+'K'):-1;
@@ -440,16 +453,22 @@ $('md').onchange=()=>{if(VM){if($('md').value=='ol')$('md').value='ai';return ne
 $('th').onchange=$('sn').onchange=$('d3').onchange=$('t3').onchange=theme;
 $('nw').onclick=newGame;$('ht').onclick=hint;$('mk').onclick=mkRoom;$('jn').onclick=()=>joinRoom($('cd').value);$('un').onclick=undo;$('fl').onclick=doFlip;
 try{$('th').value=localStorage.getItem('ckt')||'kirana';$('sn').checked=localStorage.getItem('cks')!='0';$('d3').checked=localStorage.getItem('ck3')=='1';$('t3').checked=localStorage.getItem('ckT')=='1'}catch(e){}
-const PAL=[['#ffffff','#111111'],['#ffd54a','#1b1b1b'],['#ff6b5e','#2f6bff'],['#5be07a','#8a4dff'],['#ffa63d','#123a8c'],['#ff8ad0','#0f5a3a']];
+const PAL=[['#ffffff','#111111'],['#ffd54a','#1b1b1b'],['#ff6b5e','#2f6bff'],['#5be07a','#8a4dff'],['#ffa63d','#123a8c'],['#ff8ad0','#0f5a3a'],['#5ac8fa','#ff9500'],['#ffffff','#1d3fa8'],['#ffe14d','#6a2fb5'],['#2fd1c1','#8f1d2c']];
 let PS='klasik',PC={w:'#ffffff',b:'#111111'};
 const lum=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255};
 const GL=k=>PS=='huruf'?k:G[k];
-function applyPc(){const pc=$('pc').value,c=pc=='x'?[$('cw').value,$('cb').value]:PAL[+pc]||PAL[0],rs=(n,v)=>document.documentElement.style.setProperty(n,v),dk='#0b1020',lt='#ffffff';
- PS=$('pg').value;PC={w:c[0],b:c[1]};
+const mx=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const HUE={K:'#e6b422',Q:'#e0509a',R:'#e0483c',B:'#3fb55c',N:'#3a8fe0',P:'#8a8fa0'};
+const MIX={m1:{w:{K:'#ffd54a',Q:'#ff8ad0',R:'#ff6b5e',B:'#ffa63d',N:'#ffe9a8',P:'#fff1cf'},b:{K:'#2f6bff',Q:'#8a4dff',R:'#1f8fe5',B:'#2fd1c1',N:'#16a085',P:'#123a8c'}},m2:{w:{},b:{}}};
+for(const k in HUE){MIX.m2.w[k]=mx(HUE[k],'#ffffff',.5);MIX.m2.b[k]=mx(HUE[k],'#000000',.5)}
+function applyPc(){const pc=$('pc').value,mxp=MIX[pc],c=pc=='x'?[$('cw').value,$('cb').value]:mxp?[mxp.w.K,mxp.b.K]:PAL[+pc]||PAL[0],rs=(n,v)=>document.documentElement.style.setProperty(n,v),dk='#0b1020',lt='#ffffff';
+ PS=$('pg').value;PC={w:c[0],b:c[1],m:mxp||null};
  rs('--pw',c[0]);rs('--pb',c[1]);rs('--pwo',lum(c[0])>.5?dk:lt);rs('--pbo',lum(c[1])>.5?dk:lt);rs('--pwc',lum(c[0])>.5?dk:lt);rs('--pbc',lum(c[1])>.5?dk:lt);rs('--ps',$('pu').value);
- ['klasik','tebal','bulat','huruf'].forEach(x=>$('bw').classList.toggle('pg-'+x,PS==x));$('cx').hidden=pc!='x';if(TH)TH.pc={};
+ let css='';if(mxp)for(const s of'wb')for(const k in mxp[s]){const col=mxp[s][k],o=lum(col)>.5?dk:lt,v=s=='w'?['--pw','--pwo','--pwc']:['--pb','--pbo','--pbc'];css+=`#bw .sq span.c${k}.${s=='w'?'w':'k'}{${v[0]}:${col};${v[1]}:${o};${v[2]}:${o}}`}
+ let el=document.getElementById('ptc');if(!el){el=document.createElement('style');el.id='ptc';document.head.appendChild(el)}el.textContent=css;
+ ['klasik','tebal','bulat','huruf'].forEach(x=>$('bw').classList.toggle('pg-'+x,PS==x));$('bw').classList.toggle('vpal',pc!='0');$('cx').hidden=pc!='x';if(TH)TH.pc={};
  try{localStorage.setItem('ckp',JSON.stringify([$('pg').value,pc,$('cw').value,$('cb').value,$('pu').value]))}catch(e){}
- if(S)rd()}
+ if(S){rd();if(VM)vrd()}}
 try{const q=JSON.parse(localStorage.getItem('ckp'));if(q){$('pg').value=q[0];$('pc').value=q[1];$('cw').value=q[2];$('cb').value=q[3];$('pu').value=q[4]}}catch(e){}
 ['pg','pc','cw','cb','pu'].forEach(x=>$(x).oninput=applyPc);applyPc();
 async function ghSync(dir){const t=$('gt').value.trim(),gi=x=>$('gi').textContent=x;if(!t)return gi('Isi token GitHub dulu.');
@@ -595,7 +614,7 @@ function vst(){const G=GM[VM],ms=vlegal(VS),ck=vchk(VS),w=x=>G.nm[x].split(' ')[
  if(VS.hm>=200){vover=1;return'Remis: 200 langkah tanpa tangkapan.'}
  return(ck?'Skak! ':'')+'Giliran '+w(VS.t)}
 function vrd(){const G=GM[VM],W=G.W,H=G.H,s=VS,msg=vst(),xj=VM=='xq'||VM=='jg';let h='';
- $('vb').className='g-'+VM;$('vb').style.cssText=`grid-template-columns:repeat(${W},1fr);aspect-ratio:${W}/${H};--cw:calc(min(92vw,560px)/${W})`;
+ $('vb').className='g-'+VM;$('vb').style.cssText=`grid-template-columns:repeat(${W},1fr);aspect-ratio:${W}/${H};--cw:calc(var(--bs)/${W})`;
  for(let n=0;n<W*H;n++){const i=vf?W*H-1-n:n,p=s.b[i],r=(i/W)|0,c=i%W;let cl='vc';
   if(xj&&c>=3&&c<=5&&(r<=2||r>=7))cl+=' pa';if(VM=='xq'&&r==4)cl+=' rv';
   if(vlast&&(i==vlast.t||i==vlast.f))cl+=' lm';if(i==vsel)cl+=' sel';const tm=vtg.find(x=>x.t==i);if(tm)cl+=' mv'+(p?' cap':'');
@@ -630,6 +649,59 @@ $('gm').onchange=()=>{const g=$('gm').value;GID++;busy=0;vbusy=0;
  if(g=='chess'){VM=null;$('bw').classList.remove('vm');$('pzi').textContent='';newGame();return}
  if($('md').value=='ol'){leave();$('md').value='ai';$('ol').hidden=true}
  VM=g;$('bw').classList.add('vm');newV()};
+const HOW={
+chess:`<p><b>Tujuan:</b> membuat Raja lawan tidak bisa lolos dari serangan (skakmat). Putih (bawah) jalan lebih dulu.</p>
+<ul><li><b>Raja:</b> 1 petak ke segala arah.</li><li><b>Ratu:</b> lurus atau diagonal sejauh mungkin.</li><li><b>Benteng:</b> lurus sejauh mungkin.</li><li><b>Gajah:</b> diagonal sejauh mungkin.</li><li><b>Kuda:</b> bentuk huruf L dan boleh melompati bidak.</li><li><b>Pion:</b> maju 1 petak (2 petak dari posisi awal), menangkap secara diagonal.</li></ul>
+<p><b>Aturan khusus:</b> rokade (Raja dan Benteng bertukar tempat, jalur harus kosong dan Raja tidak melewati petak yang diserang), en passant, dan promosi pion di baris terakhir (pilih Ratu, Benteng, Gajah, atau Kuda).</p>
+<p><b>Seri:</b> pat (tidak ada langkah sah tapi tidak skak), bidak tidak cukup, posisi berulang tiga kali, atau 50 langkah tanpa tangkapan dan gerak pion.</p>`,
+xq:`<p><b>Tujuan:</b> skakmat Jenderal lawan. Pihak yang tidak punya langkah sah juga kalah. Merah (bawah) jalan lebih dulu.</p>
+<p><b>Papan:</b> 9 kolom × 10 baris, dipisah sungai di tengah (garis biru). Tiap pihak punya istana 3×3 (kotak lebih gelap). Bidak berdiri di dalam kotak.</p>
+<ul><li><b>Jenderal (1):</b> 1 langkah lurus, hanya di dalam istana. Dua Jenderal tidak boleh berhadapan di satu kolom tanpa bidak di antaranya.</li>
+<li><b>Penasihat (2):</b> 1 langkah diagonal, di dalam istana.</li>
+<li><b>Gajah (2):</b> tepat 2 petak diagonal, tidak boleh menyeberangi sungai. Terhalang bila petak diagonal pertama terisi.</li>
+<li><b>Kuda (2):</b> 1 petak lurus lalu 1 petak diagonal. Terhalang bila petak lurus pertama terisi.</li>
+<li><b>Kereta (2):</b> lurus sejauh mungkin, seperti Benteng.</li>
+<li><b>Meriam (2):</b> berjalan seperti Kereta, tapi untuk menangkap harus melompati tepat satu bidak (milik siapa pun) lalu mendarat di bidak lawan.</li>
+<li><b>Prajurit (5):</b> maju 1 petak. Setelah menyeberangi sungai boleh juga ke samping 1 petak. Tidak pernah mundur dan tidak berpromosi.</li></ul>
+<p><b>Skak:</b> Jenderal sedang diserang. Kamu harus menghindar, menutup, atau menangkap penyerang.</p>
+<p><b>Catatan versi ini:</b> aturan skak abadi dan pengulangan belum ada. Seri bila 200 langkah tanpa tangkapan.</p>`,
+sg:`<p><b>Tujuan:</b> skakmat Raja lawan. Sente (bawah) jalan lebih dulu.</p>
+<p><b>Papan:</b> 9×9. Zona promosi adalah 3 baris terdekat dengan lawan. Bidak lawan tampil terbalik (menghadap ke arahmu).</p>
+<ul><li><b>Raja (王/玉):</b> 1 petak ke segala arah.</li>
+<li><b>Benteng (飛):</b> lurus sejauh mungkin. <b>Gajah (角):</b> diagonal sejauh mungkin.</li>
+<li><b>Emas (金):</b> 1 petak ke depan, depan-diagonal, samping, dan mundur lurus.</li>
+<li><b>Perak (銀):</b> 1 petak ke depan, dua depan-diagonal, dan dua belakang-diagonal.</li>
+<li><b>Kuda (桂):</b> melompat 2 petak ke depan lalu 1 ke samping (hanya maju).</li>
+<li><b>Tombak (香):</b> maju lurus sejauh mungkin. <b>Pion (歩):</b> maju 1 petak, menangkap ke depan.</li></ul>
+<p><b>Promosi:</b> bila bidak masuk, mulai dari, atau keluar zona promosi, kamu boleh mempromosikannya (app akan bertanya). Benteng jadi Naga (竜, ditambah 1 langkah diagonal). Gajah jadi Kuda Naga (馬, ditambah 1 langkah lurus). Perak, Kuda, Tombak, dan Pion jadi bergerak seperti Emas (tampil merah). Raja dan Emas tidak berpromosi. Promosi wajib bila bidak tidak punya langkah lagi (Pion dan Tombak di baris terakhir, Kuda di dua baris terakhir).</p>
+<p><b>Jatuhkan bidak:</b> bidak lawan yang kamu tangkap masuk ke "tangan"-mu (bar di atas atau bawah papan). Sebagai ganti melangkah, ketuk bidak itu lalu kotak kosong untuk memasangnya kembali sebagai bidak milikmu. Larangan: dua Pion (belum promosi) di satu kolom, Pion atau Tombak di baris terakhir, Kuda di dua baris terakhir, dan menjatuhkan Pion yang langsung membuat skakmat.</p>
+<p><b>Catatan versi ini:</b> aturan pengulangan posisi dan menang dengan masuk istana belum ada. Seri bila 200 langkah tanpa tangkapan.</p>`,
+mk:`<p><b>Tujuan:</b> skakmat Raja (Khun) lawan. Putih (bawah) jalan lebih dulu. Papan 8×8 tanpa warna kotak.</p>
+<ul><li><b>Raja (Khun):</b> 1 petak ke segala arah.</li><li><b>Met (♛):</b> 1 petak diagonal.</li>
+<li><b>Khon (♝):</b> 1 petak diagonal ke segala arah, atau 1 petak lurus ke depan.</li>
+<li><b>Ma (♞):</b> bentuk huruf L, boleh melompat.</li><li><b>Rua (♜):</b> lurus sejauh mungkin.</li>
+<li><b>Bia (♟):</b> maju 1 petak (tidak ada langkah 2 petak), menangkap diagonal ke depan.</li></ul>
+<p><b>Promosi:</b> Bia yang mencapai baris ke-6 (dihitung dari sisimu) otomatis menjadi Met.</p>
+<p><b>Beda dengan catur biasa:</b> posisi Raja dan Met bertukar, tidak ada rokade dan en passant. Pat berarti seri.</p>
+<p><b>Catatan versi ini:</b> aturan hitung (counting) untuk akhir permainan belum ada. Seri bila 200 langkah tanpa tangkapan.</p>`,
+jg:`<p><b>Tujuan:</b> skakmat Jenderal lawan. Cho (hijau, bawah) jalan lebih dulu. Papan 9×10, tanpa sungai. Istana 3×3 punya garis diagonal.</p>
+<ul><li><b>Jenderal (1) dan Penjaga (2):</b> 1 petak lurus atau mengikuti garis istana (termasuk diagonal), hanya di dalam istana.</li>
+<li><b>Gajah (2):</b> 1 petak lurus lalu 2 petak diagonal ke luar. Terhalang bila petak yang dilewati terisi.</li>
+<li><b>Kuda (2):</b> 1 petak lurus lalu 1 petak diagonal. Terhalang bila petak lurus pertama terisi.</li>
+<li><b>Kereta (2):</b> lurus sejauh mungkin, dan di istana juga sepanjang garis diagonal.</li>
+<li><b>Meriam (2):</b> harus melompati tepat satu bidak untuk bergerak maupun menangkap. Tidak boleh melompati atau menangkap Meriam lain. Di istana boleh melompat sepanjang garis diagonal.</li>
+<li><b>Prajurit (5):</b> maju atau ke samping 1 petak, tidak mundur. Di istana lawan boleh maju diagonal.</li></ul>
+<p><b>Catatan versi ini:</b> aturan lewati giliran dan Jenderal berhadapan (bikjang) belum ada. Susunan Gajah dan Kuda tetap satu pola. Seri bila 200 langkah tanpa tangkapan.</p>`};
+const showHow=g=>{$('hw').innerHTML=HOW[g]||HOW.chess};
+$('gm').addEventListener('change',()=>showHow($('gm').value));showHow('chess');
+$('hh').onclick=()=>opn('d-how');
+function fsOn(on){const w=$('bw');w.classList.toggle('fs',on);document.body.classList.toggle('nofs',on);
+ try{if(on&&w.requestFullscreen)w.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ setTimeout(()=>{if(TH&&TH.on)r3()},80)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('bw').classList.contains('fs'))fsOn(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('bw').classList.contains('fs'))fsOn(false)});
+$('hf').onclick=()=>fsOn(true);$('fx').onclick=()=>fsOn(false);$('fu').onclick=()=>undo();$('ff').onclick=()=>doFlip();
+new MutationObserver(()=>{$('fs2').textContent=$('st').textContent}).observe($('st'),{childList:true,characterData:true,subtree:true});
 showStats();theme();const rq=new URLSearchParams(location.search).get('room');
 if(rq){$('md').value='ol';$('ol').hidden=false;$('cd').value=rq;GID++;mode='ol';me='x';begin();joinRoom(rq)}else if(!load())newGame();
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js');
