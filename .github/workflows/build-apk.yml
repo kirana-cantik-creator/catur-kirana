@@ -1,15 +1,55 @@
-name: Build APK
+name: Ekstrak ZIP dan Build APK
+
+# CARA PAKAI
+# 1. Unggah satu file .zip berisi seluruh isi proyek ke folder utama repositori
+#    (Add file > Upload files), lalu Commit.
+# 2. Workflow ini mengekstrak ZIP, menghapus ZIP-nya, menyimpan hasilnya ke repositori,
+#    lalu membuat APK. Web (GitHub Pages) ikut diperbarui.
+# 3. Tanpa ZIP, workflow tetap membuat APK dari file yang ada.
+# Catatan: folder .github di dalam ZIP sengaja diabaikan (GitHub tidak mengizinkannya).
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pages: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Ekstrak ZIP (jika ada)
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "Tidak ada file ZIP, lanjut ke build."
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            echo "Mengekstrak $z"
+            unzip -o -q "$z" -x ".github/*" || [ $? -le 1 ]
+            git rm -f -q "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak ZIP otomatis" || echo "Tidak ada perubahan untuk disimpan"
+          git push
+
+      - name: Minta GitHub Pages memperbarui web
+        continue-on-error: true
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -17,19 +57,36 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
       - name: Siapkan folder web
         run: |
           mkdir -p www
-          cp index.html manifest.json icon.svg www/
+          for f in index.html manifest.json icon.svg icon-192.png icon-512.png icon-maskable-512.png og.png; do [ -f "$f" ] && cp "$f" www/; done
+          ls www
+
       - name: Pasang Capacitor dan buat proyek Android
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
+
+      - name: Pasang ikon aplikasi (beta)
+        continue-on-error: true
+        run: |
+          R=android/app/src/main/res
+          for d in "mdpi 48 108" "hdpi 72 162" "xhdpi 96 216" "xxhdpi 144 324" "xxxhdpi 192 432"; do
+            set -- $d
+            convert icon-512.png -resize ${2}x${2} $R/mipmap-$1/ic_launcher.png
+            convert icon-512.png -resize ${2}x${2} $R/mipmap-$1/ic_launcher_round.png
+            convert icon-maskable-512.png -resize ${3}x${3} $R/mipmap-$1/ic_launcher_foreground.png
+          done
+          sed -i 's/#FFFFFF/#16213B/I' $R/values/ic_launcher_background.xml
+
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug
+
       - name: Unggah APK
         uses: actions/upload-artifact@v4
         with:
