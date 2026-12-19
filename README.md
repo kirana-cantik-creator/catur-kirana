@@ -1,38 +1,43 @@
 # Catur Kirana
 
-Game catur di browser. Tanpa library, tanpa build.
+![Catur Kirana](og.png)
+
+Game catur dan permainan papan di browser dan HP. Tanpa library, tanpa build. Dibuat oleh **KIRANA CANTIK**. Versi 01.
+
+**Main sekarang:** https://kirana-cantik-creator.github.io/catur-kirana/
+
+## Permainan
+- Catur biasa: bidak 2D, miring (2.5D), dan 3D (Three.js), lawan komputer, Stockfish, 2 pemain, atau online
+- Xiangqi (Tiongkok), Shogi (Jepang), Makruk (Thailand), Janggi (Korea)
+- Congklak, Dam (checkers), Othello, Gomoku
+- Setiap permainan punya cara main lengkap di dalam app
 
 ## Fitur
-- Aturan lengkap: rokade, en passant, promosi, skak, skakmat, pat
-- Remis: posisi berulang tiga kali, aturan 50 langkah, bidak tidak cukup
-- Lawan komputer (3 level) atau 2 pemain
-- Jam catur (3+2, 5, 10 menit)
-- Drag and drop atau ketuk bidak
-- Animasi gerak, suara, 4 tema papan
-- Bidak yang dimakan dan selisih materi
-- Game tersimpan otomatis (localStorage)
-- Main online dengan teman (PeerJS, tanpa server sendiri)
-- Tampilan 3D miring dan tombol petunjuk langkah
-- Bidak 3D sungguhan (Three.js), papan miring 2.5D, koordinat papan
-- Stockfish (online), evaluasi, nama pembukaan, replay langkah
-- Impor/ekspor FEN dan PGN, puzzle mat, chat online, statistik dan Elo
-- Pintasan: ← → replay, U batal, H petunjuk, F putar
-- PWA: bisa diinstal dan dimainkan offline
+- Jam catur, petunjuk, batal langkah, replay, layar penuh, koordinat papan
+- Impor/ekspor FEN dan PGN, puzzle, tantangan harian, lencana, pelajaran catur, tinjauan game
+- Efek suara dan musik latar (gamelan, pentatonik) yang menyesuaikan permainan
+- Tema aplikasi bunga dan warna, pilihan gaya, warna campur, dan ukuran bidak
+- Catatan Kirana dengan gambar, bagikan lewat WhatsApp, kritik dan saran
+- Sinkron game, catatan, dan progres ke GitHub Gist (beta)
+- PWA (bisa diinstal, offline) dan APK Android lewat GitHub Actions
 
-## Sinkron ke GitHub
-Di game, buka kartu **Sinkron GitHub**, isi token (buat di GitHub → Settings → Developer settings → Personal access tokens, izin `gist`), lalu **Simpan ke GitHub** atau **Muat dari GitHub**. Game dan statistik disimpan di Gist pribadi.
-
-## APK Android
-File `.github/workflows/build-apk.yml` membuat APK otomatis setiap ada perubahan di `main`. Buka tab **Actions** → run terbaru → unduh **catur-kirana-apk**. Ini APK debug: izinkan "instal dari sumber tidak dikenal" di HP.
+## Status pengembangan
+Masih dalam pengembangan: Macan-macanan dan Go, bahasa Inggris, main online untuk permainan selain catur biasa (beta), tutorial interaktif untuk permainan Asia dan Congklak, aturan lanjutan (perpetual check, bikjang, hitung Makruk, Congklak beberapa ronde), serta splash screen dan ikon APK (beta).
 
 ## Menjalankan
-Buka `index.html` di browser. Untuk mode PWA, jalankan lewat HTTPS atau GitHub Pages.
+Buka `index.html` di browser. Untuk PWA, jalankan lewat HTTPS atau GitHub Pages.
 
-## Deploy ke GitHub Pages
+## GitHub Pages
 Settings → Pages → Branch `main` / root → Save.
 
-## Rencana
-- Set bidak SVG dan premove
+## Memperbarui lewat ZIP (paling mudah dari HP)
+1. Satu kali saja: buat file `.github/workflows/build-apk.yml` (Add file > Create new file) dan tempel isi workflow dari repositori ini.
+2. Setelah itu cukup unggah satu file `.zip` berisi seluruh isi proyek ke folder utama repositori (Add file > Upload files > Commit).
+3. Workflow mengekstrak ZIP, menghapusnya, menyimpan hasilnya, memperbarui web, dan membuat APK.
+Catatan: folder `.github` di dalam ZIP diabaikan, karena GitHub tidak mengizinkan workflow mengubahnya.
+
+## APK Android
+`.github/workflows/build-apk.yml` membuat APK debug otomatis setiap ada perubahan di `main`. Buka tab **Actions** → run terbaru → unduh **catur-kirana-apk**. Izinkan "instal dari sumber tidak dikenal" di HP.
 
 ## Lisensi
-MIT
+MIT, lihat `LICENSE`.
