@@ -120,6 +120,17 @@ body.nofs{overflow:hidden}
 .g-ot .vc{background:#2f7d4a;border:1px solid #1f5a35}.g-ot .vp{border-radius:50%;width:80%;height:80%}.g-ot .vp.sw{background:#111}.g-ot .vp.sb{background:#f4f0e6}
 .g-gk .vc{border:0;background:linear-gradient(#5a3b1a,#5a3b1a) center/100% 1px no-repeat,linear-gradient(#5a3b1a,#5a3b1a) center/1px 100% no-repeat,#e2b96f}
 .g-gk .vp{border-radius:50%;width:78%;height:78%}.g-gk .vp.sw{background:#111}.g-gk .vp.sb{background:#f4f0e6}
+
+#ckb{grid-template-columns:1.2fr repeat(7,1fr) 1.2fr;grid-template-rows:auto auto;aspect-ratio:auto;gap:5px;padding:8px;border:4px solid #4e3114;border-radius:28px;background:repeating-linear-gradient(94deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),linear-gradient(#b98644,#8d5d28 55%,#6f4719);box-shadow:0 0 0 5px var(--ink),0 0 50px rgba(242,165,22,.3),inset 0 2px 6px rgba(255,235,190,.4)}
+#ckb.ckv{grid-template-columns:1fr 1fr;grid-template-rows:auto;width:clamp(150px,44vw,200px)!important;margin:0 auto}
+.ch{position:relative;padding:0;border:0;cursor:pointer;display:block;color:#ffe9b8;background:radial-gradient(circle at 50% 38%,#3b2511,#1d1107 78%);box-shadow:inset 0 5px 9px rgba(0,0,0,.75),inset 0 -2px 3px rgba(255,222,165,.3),0 1px 0 rgba(255,228,175,.4);border-radius:50%;aspect-ratio:1/1;width:100%;min-height:0}
+.ch.hs{border-radius:999px;aspect-ratio:auto;height:100%}
+#ckb.ckv .ch.hs{aspect-ratio:2.3/1;height:auto}
+.ch svg{position:absolute;inset:7%;width:86%;height:86%}.ch.hs svg{inset:4%;width:92%;height:92%}
+.ch .n{position:absolute;right:8%;bottom:2%;font:800 calc(var(--bs)*.034) system-ui,sans-serif;color:#ffe9b8;text-shadow:0 1px 2px #000}
+.ch.on{outline:3px solid var(--amber);outline-offset:1px}.ch.lh{box-shadow:0 0 0 3px #fff,0 0 16px 4px var(--amber),inset 0 5px 9px rgba(0,0,0,.75)}
+.ch:not(.on){cursor:default}
+#bw.fs #ckb.ckv{width:min(clamp(150px,44vw,200px),calc((100vh - 150px)*.22))!important}
 </style>
 <meta name="theme-color" content="#16213b">
 <link rel="manifest" href="manifest.json">
@@ -652,7 +663,7 @@ function vst(){const G=GM[VM],ms=vlegal(VS),ck=vchk(VS),w=x=>G.nm[x].split(' ')[
  if(!ms.length){vover=1;return VM=='mk'&&!ck?'Remis: pat (tidak ada langkah sah).':(ck?'Skakmat! ':'Tidak ada langkah. ')+w(VS.t=='w'?'b':'w')+' menang.'}
  if(VS.hm>=200){vover=1;return'Remis: 200 langkah tanpa tangkapan.'}
  return(ck?'Skak! ':'')+'Giliran '+w(VS.t)}
-function vrd(){if(VM=='ck')return crd();const G=GM[VM],W=G.W,H=G.H,s=VS,msg=vst(),xj=VM=='xq'||VM=='jg',dl=G.drop?vlegal(s).filter(x=>!x.pass):[];$('jp').hidden=VM!='jg';let h='';
+function vrd(){$('bw').classList.toggle('ck',VM=='ck');if(VM=='ck')return crd();const G=GM[VM],W=G.W,H=G.H,s=VS,msg=vst(),xj=VM=='xq'||VM=='jg',dl=G.drop?vlegal(s).filter(x=>!x.pass):[];$('jp').hidden=VM!='jg';let h='';
  $('vb').className='g-'+VM;$('vb').style.cssText=`grid-template-columns:repeat(${W},1fr);aspect-ratio:${W}/${H};--cw:calc(var(--bs)/${W})`;
  for(let n=0;n<W*H;n++){const i=vf?W*H-1-n:n,p=s.b[i],r=(i/W)|0,c=i%W;let cl='vc';
   if(xj&&c>=3&&c<=5&&(r<=2||r>=7))cl+=' pa';if(VM=='dm'&&(r+c)%2)cl+=' dk';if(VM=='xq'&&r==4)cl+=' rv';
@@ -673,7 +684,7 @@ function vplay(m){const tx=vtx(m),prev=VS,cap=VM!='ck'&&(prev.b[m.t]||m.cap||m.f
  try{const pl=JSON.parse(localStorage.getItem('ckv')||'[]');if(!pl.includes(VM)){pl.push(VM);localStorage.setItem('ckv',JSON.stringify(pl))}}catch(e){}
  VS=vap(prev,m);if(!GM[VM].nk)VK.push(vkey(VS));
  if(VM=='ck'){const tr=[];ckmv(prev,m.t,tr);const g=GID;let n=0;vbusy=1;
-  const iv=setInterval(()=>{if(g!=GID){clearInterval(iv);ckd=null;return}ckd=tr[n];vrd();if(++n>=tr.length){clearInterval(iv);ckd=null;vbusy=0;vnext()}},130);return}
+  const iv=setInterval(()=>{if(g!=GID){clearInterval(iv);ckd=null;return}ckd=tr[n];ckl=-1;if(n>0)for(let q=0;q<16;q++)if(tr[n][q]>tr[n-1][q])ckl=q;vrd();if(++n>=tr.length){clearInterval(iv);ckd=null;ckl=-1;vbusy=0;vnext()}},130);return}
  snd(cap?'x':'m');vnext()}
 function vask(ms){const d=$('pr'),bt='style="width:auto;height:auto;font-size:1rem;padding:10px 14px"';
  d.innerHTML=`<b>Promosi?</b><br><button data-y="1" ${bt}>Ya, promosi</button><button data-y="0" ${bt}>Tidak</button>`;d.hidden=false;
@@ -754,7 +765,7 @@ ot:{W:8,H:8,n:'Othello',nm:{w:'Hitam',b:'Putih'},nk:1,drop:1,v:{X:0},s:['.......
 gk:{W:15,H:15,n:'Gomoku',nm:{w:'Hitam',b:'Putih'},nk:1,drop:1,v:{X:0},s:Array(15).fill('.'.repeat(15)),tip:'Gomoku: ketuk persimpangan untuk meletakkan batu. Yang pertama membuat 5 berurutan menang.'},
 ck:{W:0,H:0,n:'Congklak',nm:{w:'Pemain A (bawah)',b:'Pemain B (atas)'},nk:1,v:{},tip:'Congklak: ketuk salah satu lubangmu. Biji terakhir jatuh di lumbungmu berarti kamu jalan lagi.'}});
 Object.assign(LB,{dm:{M:'',D:'♛'},ot:{X:''},gk:{X:''},ck:{}});
-let VK=[],ckd=null,LS=null,DQ=0;
+let VK=[],ckd=null,LS=null,DQ=0,ckl=-1;
 const D8=O4.concat(D4),OW=i=>[[100,-20,10,5],[-20,-50,-2,-2],[10,-2,1,1],[5,-2,1,0]][Math.min(i>>3,7-(i>>3))][Math.min(i&7,7-(i&7))];
 function otm(b,t){const o=t=='w'?'b':'w',r=[];for(let i=0;i<64;i++){if(b[i])continue;const R=i>>3,C=i&7,fl=[];
  for(const[a,d]of D8){let rr=R+a,cc=C+d;const cur=[];while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]==o+'X'){cur.push(rr*8+cc);rr+=a;cc+=d}
@@ -780,16 +791,26 @@ function ckmv(s,i,tr){const k=s.k.slice(),a=s.t=='w'?0:1,own=a?15:7,opp=a?7:15,l
   if(k[pos]==1&&pos>=lo&&pos<lo+7){const q=14-pos;if(k[q]>0){k[own]+=k[q]+1;k[q]=0;k[pos]=0;if(tr)tr.push(k.slice())}}
   return{k,t:s.t=='w'?'b':'w',hm:s.hm+1}}}
 const ckap=(s,m)=>({g:'ck',b:[],h:{w:{},b:{}},...ckmv(s,m.t)});
-function crd(){const G=GM.ck,s=VS,k=ckd||s.k,msg=vst();let h='';
+const ckpal=['#f4ead2','#e6b85c','#d65a4a','#7fb56b','#5aa7d8'];
+function ckseeds(n,i,hs,vert){const sh=Math.min(n,hs?34:16),sx=hs&&vert?1.5:1,sy=hs&&!vert?1.5:1,VW=100*(hs&&vert?2:1),VH=100*(hs&&!vert?2:1),f=x=>x.toFixed(1);let o='';
+ for(let j=0;j<sh;j++){const rr=Math.sqrt((j+.5)/sh)*(hs?38:33),a=j*2.399+i*1.7,cx=VW/2+rr*Math.cos(a)*sx,cy=VH/2+rr*Math.sin(a)*sy,rot=(j*47+i*29)%180;
+  o+=`<g transform="rotate(${rot} ${f(cx)} ${f(cy)})"><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="9" ry="6.3" fill="${ckpal[(j+i)%5]}" stroke="rgba(0,0,0,.5)" stroke-width="1.2"/><path d="M${f(cx-5)} ${f(cy)}H${f(cx+5)}" stroke="rgba(0,0,0,.35)" stroke-width="1"/></g>`}
+ return`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${o}</svg>`}
+function crd(){const G=GM.ck,s=VS,k=ckd||s.k,msg=vst(),vert=!!(window.matchMedia&&window.matchMedia('(orientation:portrait)').matches);let h='';
  const own=i=>s.t=='w'?i<7:i>7&&i<15;
- const pos=i=>{let r=i==7||i==15?'1/3':i<7?2:1,c=i==7?9:i==15?1:i<7?2+i:2+(14-i);if(vf){c=10-c;if(r==1)r=2;else if(r==2)r=1}return`grid-column:${c};grid-row:${r}`};
+ const pos=i=>{let r,c;
+  if(vert){if(i==7){r=9;c='1/3'}else if(i==15){r=1;c='1/3'}else if(i<7){r=2+i;c=1}else{r=2+(14-i);c=2}if(vf){r=10-r;if(c==1)c=2;else if(c==2)c=1}}
+  else{if(i==7){r='1/3';c=9}else if(i==15){r='1/3';c=1}else if(i<7){r=2;c=2+i}else{r=1;c=2+(14-i)}if(vf){c=10-c;if(r==1)r=2;else if(r==2)r=1}}
+  return`grid-column:${c};grid-row:${r}`};
  for(let i=0;i<16;i++){const hs=i==7||i==15,mine=!hs&&own(i)&&!vover&&!vbusy&&k[i]>0&&($('md').value!='ai'||s.t==vme);
-  h+=`<button class="ch${hs?' hs':''}${mine?' on':''}" data-i="${i}" style="${pos(i)}" aria-label="${hs?'Lumbung':'Lubang'} ${k[i]} biji">${k[i]}<small>${'●'.repeat(Math.min(k[i],12))}</small></button>`}
- $('ckb').innerHTML=h;$('jp').hidden=true;
- $('tp').innerHTML=`<span>${G.nm[vf?'w':'b']}</span>`;$('bm').innerHTML=`<span>${G.nm[vf?'b':'w']}</span>`;
+  h+=`<button class="ch${hs?' hs':''}${mine?' on':''}${i==ckl?' lh':''}" data-i="${i}" style="${pos(i)}" aria-label="${hs?'Lumbung':'Lubang'} ${k[i]} biji">${ckseeds(k[i],i,hs,vert)}<b class="n">${k[i]}</b></button>`}
+ $('ckb').className=vert?'ckv':'';$('ckb').innerHTML=h;$('jp').hidden=true;
+ const bar=q=>`<span>${G.nm[q]}</span><span class="cp">🐚 Lumbung: ${k[q=='w'?7:15]}</span>`;
+ $('tp').innerHTML=bar(vf?'w':'b');$('bm').innerHTML=bar(vf?'b':'w');
  const e=vev(s);$('ef').style.width=(50+50*Math.tanh(e/1500))+'%';$('op').textContent='Congklak · Lumbung A '+k[7]+' · B '+k[15];
  $('st').textContent=vbusy&&!vover&&!ckd?'Komputer berpikir…':msg;
  let l='';for(let i=0;i<vlog.length;i+=2)l+=`<li>${vlog[i]} ${vlog[i+1]||''}</li>`;$('lg').innerHTML=l;$('lg').scrollTop=1e6}
+addEventListener('resize',()=>{if(VM=='ck')vrd()});
 function ctap(i){if(vover||vbusy||($('md').value=='ai'&&VS.t!=vme))return;if((VS.t=='w'?i<7:i>7&&i<15)&&VS.k[i]>0)vplay({f:-1,t:i,ck:1})}
 $('ckb').onclick=e=>{const b=e.target.closest('.ch');if(b)ctap(+b.dataset.i)};
 $('jp').onclick=()=>{if(VM=='jg'&&!vover&&!vbusy&&!vchk(VS)&&($('md').value!='ai'||VS.t==vme))vplay({f:-2,t:-2,pass:1})};
