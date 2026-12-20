@@ -2,14 +2,14 @@
 
 ![Catur Kirana](og.png)
 
-Game catur dan permainan papan di browser dan HP. Tanpa library, tanpa build. Dibuat oleh **KIRANA CANTIK**. Versi 01.
+Game catur dan permainan papan di browser dan HP. Tanpa build. Dibuat oleh **KIRANA CANTIK**. Versi 01.
 
 **Main sekarang:** https://kirana-cantik-creator.github.io/catur-kirana/
 
 ## Permainan
 - Catur biasa: bidak 2D, miring (2.5D), dan 3D (Three.js), lawan komputer, Stockfish, 2 pemain, atau online
 - Xiangqi (Tiongkok), Shogi (Jepang), Makruk (Thailand), Janggi (Korea)
-- Congklak, Dam (checkers), Othello, Gomoku
+- Congklak, Dam (checkers), Reversi, Gomoku
 - Setiap permainan punya cara main lengkap di dalam app
 
 ## Fitur
@@ -40,4 +40,4 @@ Catatan: folder `.github` di dalam ZIP diabaikan, karena GitHub tidak mengizinka
 `.github/workflows/build-apk.yml` membuat APK debug otomatis setiap ada perubahan di `main`. Buka tab **Actions** → run terbaru → unduh **catur-kirana-apk**. Izinkan "instal dari sumber tidak dikenal" di HP.
 
 ## Lisensi
-MIT, lihat `LICENSE`.
+Hak cipta dilindungi. Seluruh hak milik KIRANA CANTIK. Lihat `LICENSE` untuk yang boleh dan tidak boleh dilakukan, serta daftar lisensi pihak ketiga (Three.js, PeerJS, Capacitor, dan Stockfish.js dengan lisensi GPL v3).
